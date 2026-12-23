@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>פנסי השאלות</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 10v12L16 30 4 22V10z' fill='%23f6c453'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Frank+Ruhl+Libre:wght@500&display=swap"><link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="hero shade" id="hero"><div><h1>פנסי <em>השאלות</em></h1><div class="sub" id="title"></div></div></div>
+<main class="page">
+  <form class="card stack" id="enter" hidden><div><label for="codeIn">קוד הסדנה</label><input id="codeIn" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="12" required></div><div class="err" id="enterErr" role="alert"></div><button class="btn primary">כניסה</button><a class="sub" href="host.html">כניסת מנחה</a></form>
+  <div id="room" hidden>
+    <div class="notice" id="closed" hidden>הסדנה סגורה כרגע. אפשר לצפות בפריטים, אך לא להצביע או להוסיף.</div>
+    <div class="sec"><h2>מה נכון גם לגביך?</h2><span class="link" id="link" role="img" aria-label="מתחבר"></span></div>
+    <p class="sub" style="margin:0 0 14px">הצבעה מעלה את הפנס בלוח. אפשר להצביע לכמה פריטים שרוצים.</p>
+    <ul class="items" id="items"></ul>
+    <div id="doneWrap" hidden><div class="sec"><h2>כבר נדונו</h2></div><ul class="items" id="done"></ul></div>
+  </div>
+</main>
+<div class="dock" id="dock" hidden><button class="btn primary" id="addOpen" type="button">הוספת שאלה או היגד</button></div>
+<dialog id="dlg" aria-labelledby="dlgT"><form class="stack" id="addForm"><h2 id="dlgT" style="font-size:28px">הוספת שאלה או היגד</h2>
+  <div><label for="text">מה חשוב להעלות לדיון?</label><textarea id="text" maxlength="200" required></textarea><div class="sub" id="count" dir="ltr" style="text-align:left">0 / 200</div></div>
+  <div class="row"><div class="grow"><label for="who">שם (לא חובה)</label><input id="who" maxlength="40"></div><div class="grow"><label for="role">תפקיד (לא חובה)</label><input id="role" maxlength="40"></div></div>
+  <div class="err" id="addErr" role="alert"></div><div class="row"><button class="btn primary grow" id="send">שליחה</button><button class="btn" type="button" id="cancel">ביטול</button></div></form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script><script src="js/config.js"></script><script src="js/api.js"></script><script src="js/art.js"></script><script src="js/join.js"></script>
+</body></html>
