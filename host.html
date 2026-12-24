@@ -6,14 +6,23 @@
 <body class="host">
 <div class="hero shade" id="hero"><div><h1>מסך <em>מנחה</em></h1><div class="sub" id="title"></div></div></div>
 <main class="page">
-  <form class="card stack" id="login" hidden><div><label for="codeIn">קוד הסדנה</label><input id="codeIn" dir="ltr" autocomplete="off" required></div><div><label for="keyIn">מפתח מנחה</label><input id="keyIn" type="password" dir="ltr" autocomplete="off" required></div><div class="err" id="loginErr" role="alert"></div><button class="btn primary">כניסה</button></form>
+  <form class="card stack" id="login" hidden><input type="text" name="username" value="NGG" autocomplete="username" hidden><div><label for="pw">סיסמת צוות</label><input id="pw" name="password" type="password" dir="ltr" autocomplete="current-password" required></div><div class="err" id="loginErr" role="alert"></div><button class="btn primary">כניסה</button><div class="sub">המכשיר יזכור את הכניסה ל-90 יום. במחשב משותף יש לצאת בסיום.</div></form>
+  <div id="home" hidden>
+    <button class="btn primary" id="newOpen" style="width:100%;min-height:56px;font-size:18px;margin-top:18px">פתיחת סדנה חדשה</button>
+    <form class="card stack" id="newForm" hidden><div><label for="nTitle">שם הסדנה</label><input id="nTitle" maxlength="120" required><div class="sub">המשתתפים רואים את השם הזה.</div></div>
+      <div><label for="nItems">שאלות והיגדים, אחד בכל שורה</label><textarea id="nItems" style="min-height:330px"></textarea><div class="sub">אפשר לערוך, למחוק ולהוסיף. עד 200 תווים בשורה.</div></div>
+      <label style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="nMod" checked style="width:22px;height:22px"> פריטים שמשתתפים מוסיפים ממתינים לאישור</label>
+      <div class="err" id="newErr" role="alert"></div><div class="row"><button class="btn primary grow" id="create">פתיחת הסדנה</button><button class="btn" type="button" id="newCancel">ביטול</button></div></form>
+    <div class="sec"><h2>הסדנאות</h2><button class="btn" id="logout">יציאה</button></div><ul class="items" id="sessions"></ul>
+  </div>
   <div id="room" hidden>
+    <a class="btn" href="host.html" style="margin-top:16px">לכל הסדנאות</a>
     <section class="card joinbox"><div id="qr"></div><div class="stack"><div><div class="sub">קוד הסדנה</div><div class="code" id="code"></div><div class="url" id="url"></div></div><div class="row"><a class="btn primary" id="boardLink" target="_blank" rel="noopener">פתיחת הלוח להקרנה</a><button class="btn" id="copy">העתקת הקישור</button></div></div></section>
     <div class="notice">המסך הזה מציג פריטים שטרם אושרו. אין להקרין אותו.</div>
     <div class="sec"><h2>ממתינים לאישור <span id="nPend"></span></h2><span class="link" id="link" role="img" aria-label="מתחבר"></span></div><ul class="items" id="pend"></ul>
     <div class="sec"><h2>בלוח <span id="nOpen"></span></h2></div><ul class="items" id="open"></ul>
     <div class="sec"><h2>נדונו <span id="nDone"></span></h2></div><ul class="items" id="done"></ul>
-    <div class="sec"><h2>ניהול הסדנה</h2></div><div class="card row"><button class="btn" id="toggle"></button><button class="btn" id="reset">איפוס כל הקולות</button><button class="btn" id="logout">יציאה</button></div>
+    <div class="sec"><h2>ניהול הסדנה</h2></div><div class="card row"><button class="btn" id="toggle"></button><button class="btn" id="reset">איפוס כל הקולות</button><button class="btn" id="archive">העברה לארכיון</button></div>
   </div>
 </main>
 <div class="toast" id="toast" role="status"></div>
