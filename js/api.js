@@ -15,7 +15,10 @@
   const client = ready ? window.supabase.createClient(cfg.url, cfg.key, {auth:{persistSession:false, autoRefreshToken:false}}) : null;
   const MESSAGES = {
     session_not_found: "לא נמצאה סדנה עם הקוד הזה.",
-    host_denied: "קוד הסדנה או מפתח המנחה שגויים.",
+    host_denied: "פג תוקף הכניסה. יש להיכנס שוב עם סיסמת הצוות.",
+    wrong_password: "הסיסמה שגויה.",
+    too_many_tries: "היו יותר מדי ניסיונות. אפשר לנסות שוב בעוד 10 דקות.",
+    too_many_seed: "אפשר לפתוח סדנה עם עד 60 פריטים.",
     session_closed: "הסדנה סגורה כרגע להוספת פריטים.",
     vote_closed: "ההצבעה על הפריט הזה סגורה.",
     too_many_items: "אפשר להוסיף עד 10 פריטים בסדנה."
@@ -29,7 +32,7 @@
     }
     return data;
   }
-  const hostKey = code => store.get("lanterns_host_" + code);
+  const staffToken = () => store.get("lanterns_staff");
   const cleanCode = s => String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
 
   async function snapshot(code, key){
@@ -63,9 +66,10 @@
 
   const base = location.href.replace(/[?#].*$/, "").replace(/[^/]*$/, "");
   window.API = {
-    ready, voter, store, rpc, snapshot, live, hostKey, cleanCode,
+    ready, voter, store, rpc, snapshot, live, staffToken, cleanCode, say: c => MESSAGES[c],
     code: cleanCode(new URLSearchParams(location.search).get("s")),
     joinUrl: c => `${base}?s=${c}`,
+    hostUrl: c => `${base}host.html${c ? "?s=" + c : ""}`,
     boardUrl: c => `${base}board.html?s=${c}`
   };
 })();

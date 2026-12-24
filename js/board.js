@@ -1,7 +1,7 @@
 {
 $("skycard").insertAdjacentHTML("afterbegin", scenery());
 $("stage").insertAdjacentHTML("afterbegin", scenery());
-const code = API.code, key = API.hostKey(code), sky = $("sky"), nodes = new Map();
+const code = API.code, key = API.staffToken(), sky = $("sky"), nodes = new Map();
 let data = {items:[], title:""}, tab = "open", selected = null, mode = null, curId = null, busy = false, first = true;
 const top = () => ranked(data.items);
 
@@ -85,7 +85,7 @@ if (!API.ready) $("title").textContent = "החיבור למסד הנתונים �
 else if (!code) location.replace("host.html");
 else {
   $("joinstrip").innerHTML = `${qrSVG(API.joinUrl(code))}<span><span class="sub">סורקים ומצטרפים</span><br><span class="code">${code}</span></span>`;
-  API.live(code, {wait:250, poll:10000, onData(d){ data = d; render(); }, onError(e){ warn(e.message); }, onStatus(on){ $("link").classList.toggle("on", on); $("link").setAttribute("aria-label", on ? "מחובר" : "מתחבר מחדש"); }});
+  API.live(code, {wait:250, poll:10000, onData(d){ data = d; render(); }, onError(e){ if (e.code === "session_not_found") $("title").textContent = e.message; warn(e.message); }, onStatus(on){ $("link").classList.toggle("on", on); $("link").setAttribute("aria-label", on ? "מחובר" : "מתחבר מחדש"); }});
 }
 new ResizeObserver(layout).observe(sky);
 }
